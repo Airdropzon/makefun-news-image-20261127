@@ -8,8 +8,10 @@ Entry for the make.fun bounty "Sum up 27 November's world news in one image"
 ($100 pool, top 50 share the prize).
 
 The image is a front-page infographic of Friday 27 November 2026, with
-21 stories across 6 regions, a world map of where they happened, and an
-"also on 27 November" strip. Lead stories:
+45 stories across 6 regions, a world map of where they happened, and an
+"also on 27 November" strip. V2 (this commit): 39 verified stories drawn + 6
+from earlier in the week, map redrawn as continent silhouettes, UTC timeline
+added. Every story re-verified against 2 sources (SOURCES_V2.md).
 
 - **Drone attack in Kuwait kills 2 Italians** — two Italian defence
   technicians killed; Kuwait and Italy blame Iran, Tehran denies it.
@@ -25,7 +27,7 @@ The image is a front-page infographic of Friday 27 November 2026, with
   urges Putin to end aggression across Europe.
 - **Europe** — EU delays the €45bn Ukraine loan to December; de Cos is
   picked as next ECB president; UK contacts 100,000 reservists.
-- **Black Friday** — US online sales today forecast near $13bn
+- **Black Friday** — US online sales today forecast at $12.9bn
   (Adobe); world sea trade seen at zero growth in 2026 (UNCTAD).
 
 Also: Bangkok refinery blast (9 hurt), Indonesia mine flood (13 dead,
@@ -36,7 +38,7 @@ flood shelters. Every number is from the reports listed in SOURCES.md.
 ## How it works
 
 `main.ts` (Node 22, standard library only) copies the pre-rendered
-`entry.png` (1024×1024, 172 KB, drawn by `draw.py` with PIL) to
+`entry.png` (1024×1024, 175 KB, drawn by `draw_v2.py` with PIL) to
 `$MAKEFUN_OUTPUT_DIR/entry.png` (or `/output/entry.png`). No network,
 deterministic: both runs write the same bytes.
 
