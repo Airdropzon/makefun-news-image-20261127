@@ -1,5 +1,23 @@
 # SOURCES V2 — Friday 27 November 2026 (verified 27 Nov 2026, ~12:00–12:30 UTC)
 
+## V2.1 AUDIT APPLIED (27 Nov 2026, ~19:00 WIB — see SOURCES_V2_AUDIT.md)
+
+- Nvidia (#36): reinstatement announced/filed Mon 23 Nov 2026 (SEC Form 8-K,
+  board vote Sun 22 Nov) — NOT 26–27 Nov. Moved to "Earlier this week".
+- Moved to "Earlier this week" (event before 26 Nov, not reported 26–27 Nov):
+  #36 Nvidia (23 Nov), #22 Andy Taylor (died 23 Nov, announced 25 Nov),
+  #40 Niger (24 Nov), #42 Hera (25 Nov), #43 Colombia (25 Nov).
+  Main list: 43 OK -> 38 OK.
+- Aggregator second sources re-checked vs Reuters/AP/BBC/CNN/Guardian/
+  Bloomberg: 9 CONFIRMED, 0 DROP (#5, #7, #9, #10, #14, #35, #37, #38, #39).
+- #37 Lukoil wording: "signed deal, 60-day exclusivity, pending OFAC
+  approval" — not a completed purchase.
+- #7 EU: "Costa digital-services tax" + "US warns against it" NOT re-verified
+  — dropped from the image.
+- #14 Indonesia: toll "13 dead, 13 missing as of Thu 26 Nov" (later drifted).
+- #35 Kim: tactical-nukes angle confirmed (KCNA via Reuters).
+
+
 Method: every row confirmed by ≥2 independent outlets (news vertical search +
 opening the source pages: 10things.news briefing 27 Nov 06:01 UTC, AP News
 Summary/In Brief, Reuters, CNN, BBC, Guardian, Times, USA Today, WSJ, ESA).
@@ -51,7 +69,7 @@ use "100+".
 | 33 | India A crash out of Rising Stars Asia Cup semi | Sri Lanka A chased 318, won by 8 wickets in Doha (Thu); India A out | MyKhel (27 Nov) | JagranJosh (27 Nov) | 26 Nov | OK |
 | 34 | China launches Shenzhou 24 with 2 Chinese + 1 Pakistani astronaut | Shenzhou 24 carries 3 astronauts incl. Pakistan's first to China's space station | AP (most-read 27 Nov) | JagranJosh (27 Nov) | 26 Nov | OK |
 | 35 | Kim Jong Un vows to build more nuclear weapons | Kim vows wider nuclear build-up after ignoring Trump's overture; urges wider deployment of tactical nuclear arms | AP (most-read 27 Nov) | joyofgreen.eu | 26 Nov | OK |
-| 36 | Nvidia reinstates Jensen Huang as president + CEO | Reinstated <2 weeks after resigning; comeback fuels debate over impunity; misconduct allegations reported (affair/spying details single-sourced — do not use) | AP ("Nvidia CEO's comeback…") | Multimedianews 01:44 | 26–27 Nov | OK — claim only the reinstatement |
+| 36 | Nvidia reinstates Jensen Huang as president + CEO | Board vote Sun 22 Nov, announced/filed Mon 23 Nov 2026 (SEC Form 8-K) | SEC EDGAR (Form 8-K) | Investopedia / Nasdaq (23 Nov) | 23 Nov | MOVED TO EARLIER WEEK (V2.1 audit) |
 | 37 | Eldridge-led consortium to buy Lukoil's international assets | US-led consortium (Eldridge) agrees to buy Lukoil's global subsidiary/international assets | Multimedianews 01:37 | joyofgreen.eu ("U.S. Coalition announces arrangement to purchase… Lukoil's global subsidiary") | 26 Nov | OK |
 | 38 | Myanmar rejects parts of ICJ Rohingya ruling | Myanmar government says it will not comply with "inappropriate" parts of ICJ crimes-against-humanity ruling on Rohingya | joyofgreen.eu | m.casinofiches.eu | 26–27 Nov | OK |
 | 39 | Iraq closes 2 Kurdistan border crossings with Syria + Iran | Iraq shuts 2 crossings in Kurdistan region (with Syria and Iran) | joyofgreen.eu | m.casinofiches.eu | 27 Nov | OK |

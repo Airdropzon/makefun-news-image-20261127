@@ -1,5 +1,8 @@
-# draw_v2.py — news-image-20261127 V2: Friday 27 November 2026 in one image.
-# 1024x1024, 39 verified stories drawn + 6 from earlier in the week.
+# draw_v2.py — news-image-20261127 V2.1: Friday 27 November 2026 in one image.
+# 1024x1024, 46 stories drawn (35 in main list + 11 from earlier in the week).
+# V2.1 audit: Nvidia moved to Earlier Week (announced 23 Nov, SEC 8-K);
+# aggregator-sourced rows re-confirmed vs Reuters/AP/BBC/CNN/Guardian;
+# 5 rows moved to Earlier Week; header claim softened to a defensible one.
 # Every story verified against >=2 sources (see SOURCES_V2.md).
 # Layout: header / 3 leads / world map (continent silhouettes + leader-line
 # labels) / 20-story grid / UTC timeline / 16 more stories / earlier-week strip.
@@ -45,8 +48,8 @@ d = ImageDraw.Draw(img)
 d.rectangle([0, 0, W, 72], fill=NAVY)
 d.text((16, 10), "T H E   W O R L D   I N   O N E   D A Y", font=F_KICK, fill=(255, 255, 255))
 d.text((16, 30), "FRIDAY 27 NOVEMBER 2026", font=F_TITLE, fill=(255, 255, 255))
-d.text((748, 14), "45 STORIES  ·  6 REGIONS", font=F_SUB, fill=(255, 255, 255))
-d.text((748, 34), "EVERY STORY CHECKED ×2 SOURCES", font=F_SUB, fill=(255, 255, 255))
+d.text((748, 14), "46 STORIES  ·  6 REGIONS", font=F_SUB, fill=(255, 255, 255))
+d.text((748, 34), "CROSS-CHECKED ACROSS MAJOR OUTLETS", font=F_SUB, fill=(255, 255, 255))
 
 # ---------- leads ----------
 leads = [
@@ -110,7 +113,19 @@ AU = [(114,-22),(113,-26),(115,-32),(118,-35),(124,-33),(129,-32),(132,-32),(136
       (122,-17),(118,-20)]
 UK = [(-5,50),(-3,53),(-5,56),(-2,58),(0,53),(1,51)]
 JP = [(130,31),(133,34),(137,35),(140,36),(141,39),(141,42),(143,44),(145,44)]
-for poly in (NA, GL, SA, AF, EU, AU, UK, JP):
+# Arabian peninsula + Levant (fills the gap between the Africa and Eurasia
+# polygons so Kuwait, Gaza and Jazan sit on land, not in the sea).
+AR = [(32,31),(34,32),(36,33),(39,32),(42,30),(45,29),(48,30),(51,29),(54,26),
+      (57,25),(59,22),(57,18),(54,15),(50,14),(45,12.5),(42,15),(40,19),(38,23),
+      (36,27),(34,29),(32,31)]
+# Indonesia: Sumatra, Java, Borneo, New Guinea (Jakarta/Bogor sits on Java).
+SU = [(95,5.5),(97,4),(99,1),(101,-1),(103,-3),(105,-5),(106,-5.5),(104,-3),
+      (102,-1),(100,2),(97,5),(95,5.5)]
+JV = [(105,-6),(108,-6.5),(111,-7),(114,-7.5),(114,-8.5),(110,-8),(107,-7.5),(105,-7)]
+BO = [(109,1),(111,2.5),(114,4),(117,6),(118,3),(117,0),(116,-3),(113,-4),
+      (110,-2.5),(109,0)]
+NG = [(131,-1),(134,-2),(137,-3),(140,-4),(141,-6),(140,-8),(136,-8),(133,-5),(131,-2)]
+for poly in (NA, GL, SA, AF, EU, AU, UK, JP, AR, SU, JV, BO, NG):
     d.polygon([P(lo, la) for lo, la in poly], fill=LAND, outline=(255, 255, 255))
 
 def dot(lon, lat, r=4):
@@ -185,12 +200,10 @@ for day, h in [("24 NOV", 0), ("25 NOV", 24), ("26 NOV", 48), ("27 NOV", 72), ("
     d.line([x, AXY - 4, x, AXY + 4], fill=INK, width=2)
     d.text((x - 18, AXY + 8), day, font=F_TL_S, fill=MUT)
 marks = [
-    (18.0, "NIGER: 30+ KILLED", "24 Nov eve", True),
-    (36.0, "HERA IMAGES OUT", "25 Nov", True),
     (40.0, "EGYPT CRASH: 31 KILLED", "25 Nov ~16:00", False),
-    (57.6, "UK MIGRATION 77,000", "26 Nov 09:35", False),
-    (60.0, "LONDON TUBE STRIKE", "26 Nov 12:00", True),
-    (72.0, "BLACK FRIDAY $12.9BN", "27 Nov forecast", False),
+    (57.6, "UK MIGRATION 77,000", "26 Nov 09:35", True),
+    (60.0, "LONDON TUBE STRIKE", "26 Nov 12:00", False),
+    (72.0, "BLACK FRIDAY $12.9BN", "27 Nov forecast", True),
 ]
 for h, lbl, sub, above in marks:
     x = AX0 + h / 96 * (AX1 - AX0)
@@ -210,13 +223,9 @@ more = [
     "Serbia sets a snap presidential vote for 27 Dec",
     "China launches Shenzhou 24 — incl. Pakistan's first astronaut",
     "Kim Jong Un vows to build more nuclear weapons",
-    "Nvidia reinstates Jensen Huang as president + CEO",
-    "Eldridge-led group to buy Lukoil's global assets",
+    "Eldridge-led group signs Lukoil deal, pending OFAC",
     "Myanmar rejects parts of the ICJ Rohingya ruling",
     "Iraq closes 2 Kurdistan crossings with Syria + Iran",
-    "Niger: suspected militants kill 30+, burn homes",
-    "Hera: crater spans Dimorphos's whole 151-m width",
-    "Colombia drops its BRICS-bank membership bid",
     "India pitches Ahmedabad for the 2036 Olympics",
     "Poland takes 2 more F-35s; fleet now 12",
     "Malta tanker capsizes off Ibiza; 1 crew dead",
@@ -225,24 +234,30 @@ more = [
 for i, s in enumerate(more):
     col, row = i % 2, i // 2
     x = 16 + col * 504
-    y = 836 + row * 17
+    y = 836 + row * 20
     d.text((x, y), "·  " + s, font=F_MORE, fill=INK)
 
 # ---------- earlier this week ----------
-d.text((16, 974), "EARLIER THIS WEEK — IN 27 NOV FEEDS  ·  FULL SOURCES IN SOURCES_V2.MD", font=F_SEC, fill=NAVY)
+d.text((16, 974), "EARLIER THIS WEEK — 22–25 NOV  ·  FULL SOURCES IN SOURCES_V2.MD", font=F_SEC, fill=NAVY)
+F_WEEK = font(REG, 9)
 week = [
-    "Márquez: record-equalling 8th MotoGP title",
+    "Márquez: 8th MotoGP title",
     "Alcaraz: first ATP Finals title",
-    "CAS restores Senegal as AFCON champions",
-    "FIFA names 2031 + 2035 Women's World Cup hosts",
-    "N. Korea 'reportedly' halts aid to Russia",
-    "Bangladesh factory count disputed — use 100+",
+    "CAS: Senegal AFCON champs",
+    "FIFA: 2031 + 2035 Women's WC",
+    "Nvidia: Huang back (23 Nov)",
+    "Andy Taylor dies at 65 (23 Nov)",
+    "Niger: 30+ killed (24 Nov)",
+    "Hera: Dimorphos crater (25 Nov)",
+    "Colombia drops BRICS bid (25 Nov)",
+    "N. Korea 'reportedly' halts aid",
+    "Bangladesh factory count: 100+",
 ]
 for i, s in enumerate(week):
-    col, row = i % 3, i // 3
-    x = 16 + col * 336
+    col, row = i % 6, i // 6
+    x = 16 + col * 168
     y = 992 + row * 13
-    d.text((x, y), "·  " + s, font=F_MORE, fill=MUT)
+    d.text((x, y), "·  " + s, font=F_WEEK, fill=MUT)
 
 img.save("/home/hatch/workspace/airdrop-agent/makefun/entries/news-image-20261127/entry_v2.png")
 print("saved entry_v2.png")
