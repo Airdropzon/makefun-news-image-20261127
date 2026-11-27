@@ -8,11 +8,12 @@ Entry for the make.fun bounty "Sum up 27 November's world news in one image"
 ($100 pool, top 50 share the prize).
 
 The image is a front-page infographic of Friday 27 November 2026, with
-46 stories across 6 regions, a world map of where they happened, and an
-"also on 27 November" strip. V2.1 (this commit): 35 stories in the main list
-+ 11 from earlier in the week, map redrawn as continent silhouettes with all
-12 dots verified on land, UTC timeline added. Every story re-verified
-against 2 sources (SOURCES_V2.md) and re-audited (SOURCES_V2_AUDIT.md).
+25 stories across 6 regions, a world map of where they happened, and a small
+UTC timeline. V3 (this commit): readability-first rebuild — 3 big leads + 22
+stories in large type (headlines 16px, body 13px), downscale-tested at 512px,
+map redrawn as continent silhouettes with all 12 dots verified on land.
+Every story re-verified against 2 sources (SOURCES_V3.md, from the V2.1
+audit in SOURCES_V2_AUDIT.md).
 
 - **Drone attack in Kuwait kills 2 Italians** — two Italian defence
   technicians killed; Kuwait and Italy blame Iran, Tehran denies it.
